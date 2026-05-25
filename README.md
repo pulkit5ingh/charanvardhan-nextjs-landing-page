@@ -8,13 +8,11 @@ CharanVandan is a spiritual seva platform dedicated to uplifting communities thr
 
 ## Live Link
 
-> *Deploy to Vercel and add your URL here.*
-> [Deploy with Vercel](https://vercel.com/new)
+> [https://charanvardhan.vercel.app/](https://charanvardhan.vercel.app/)
 
 ---
 
 ## Tech Stack
-
 
 | Package                                         | Version | Purpose                                            |
 | ----------------------------------------------- | ------- | -------------------------------------------------- |
@@ -25,7 +23,6 @@ CharanVandan is a spiritual seva platform dedicated to uplifting communities thr
 | [Framer Motion](https://www.framer.com/motion/) | 12      | Scroll animations, entrance effects, page loader   |
 | [Swiper.js](https://swiperjs.com)               | 12      | Touch-friendly seva campaign card carousel         |
 | [Lucide React](https://lucide.dev)              | 1       | Icon set used across feature cards and UI          |
-
 
 ---
 
@@ -92,7 +89,6 @@ nextjs-mvp1/
 
 ## Color Tokens
 
-
 | Token         | Hex       | Usage                                |
 | ------------- | --------- | ------------------------------------ |
 | `saffron`     | `#E67E22` | Primary CTAs, highlights, icons      |
@@ -101,7 +97,6 @@ nextjs-mvp1/
 | `ivory`       | `#FFF8E7` | Page background                      |
 | `dark`        | `#2F1E12` | Primary text                         |
 | `muted`       | `#6E5A45` | Secondary text, descriptions         |
-
 
 ---
 
@@ -115,8 +110,8 @@ nextjs-mvp1/
 ### Clone & Install
 
 ```bash
-git clone 
-cd 
+git clone
+cd
 pnpm install
 ```
 

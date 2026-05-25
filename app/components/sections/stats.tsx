@@ -1,14 +1,43 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { fadeUp, scaleIn, staggerContainer, viewportOnce } from '@/app/lib/motion';
 
 const stats = [
-  { value: '10K+', label: 'Meals Served' },
-  { value: '2K+', label: 'Families Helped' },
-  { value: '500+', label: 'Volunteers' },
-  { value: '50+', label: 'Campaigns Done' },
+  { end: 10000, suffix: 'K+', divisor: 1000, label: 'Meals Served' },
+  { end: 2000,  suffix: 'K+', divisor: 1000, label: 'Families Helped' },
+  { end: 500,   suffix: '+',  divisor: 1,    label: 'Volunteers' },
+  { end: 50,    suffix: '+',  divisor: 1,    label: 'Campaigns Done' },
 ];
+
+function CountUp({ end, suffix, divisor, duration = 2000 }: { end: number; suffix: string; divisor: number; duration?: number }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+
+  useEffect(() => {
+    if (!inView) return;
+    let startTime: number;
+    const step = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.floor(eased * end));
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [inView, end, duration]);
+
+  const display = divisor > 1 ? (count / divisor).toFixed(count >= end ? 0 : 1) : count;
+
+  return (
+    <div ref={ref} className="text-5xl font-bold text-saffron tabular-nums">
+      {display}{suffix}
+    </div>
+  );
+}
 
 export default function Stats() {
   return (
@@ -33,13 +62,13 @@ export default function Stats() {
           whileInView="show"
           viewport={viewportOnce}
         >
-          {stats.map(({ value, label }) => (
+          {stats.map(({ end, suffix, divisor, label }) => (
             <motion.div
               key={label}
               variants={scaleIn}
               className="text-center p-8 bg-ivory rounded-3xl shadow-lg border border-gold/10 hover:-translate-y-2 transition duration-300"
             >
-              <div className="text-5xl font-bold text-saffron">{value}</div>
+              <CountUp end={end} suffix={suffix} divisor={divisor} />
               <p className="mt-3 text-muted">{label}</p>
             </motion.div>
           ))}
